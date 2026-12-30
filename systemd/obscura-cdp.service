@@ -1,0 +1,23 @@
+[Unit]
+Description=obscura-cdp DevTools sidecar
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=obscura
+Group=obscura
+WorkingDirectory=/opt/obscura-cdp
+EnvironmentFile=-/etc/obscura-cdp/env
+Environment=PORT=9300
+Environment=HOST=127.0.0.1
+ExecStart=/usr/bin/node /opt/obscura-cdp/bin/sidecar.js
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

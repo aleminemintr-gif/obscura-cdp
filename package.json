@@ -1,0 +1,15 @@
+{
+  "name": "obscura-cdp",
+  "version": "1.0.0",
+  "description": "A DevTools-Protocol sidecar: supervises one headless browser and exposes its CDP endpoint, a JSON render API, health and metrics.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18.17" },
+  "bin": { "obscura-cdp": "bin/sidecar.js" },
+  "scripts": {
+    "start": "node bin/sidecar.js",
+    "start:mock": "node bin/sidecar.js --mock",
+    "test": "node --test test/*.test.js"
+  },
+  "files": ["src", "bin", "docs"]
+}
